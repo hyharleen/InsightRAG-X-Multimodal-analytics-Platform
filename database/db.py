@@ -1,14 +1,25 @@
 import mysql.connector
-import os
+import streamlit as st
 
 
 def get_connection():
+    """
+    Return a MySQL connection using credentials from st.secrets.
 
+    Keys required in .streamlit/secrets.toml (local)
+    or Render Environment Variables (deployed):
+
+        API_KEY                  = "your_gemini_key"
+        DATABASE_HOST            = "your_db_host"
+        DATABASE_USER            = "your_db_user"
+        DATABASE_ROOT_PASSWORD   = "your_db_password"
+        DATABASE_NAME            = "insightragx"
+    """
     conn = mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "insightragx")
+        host=st.secrets["DATABASE_HOST"],
+        user=st.secrets["DATABASE_USER"],
+        password=st.secrets["DATABASE_ROOT_PASSWORD"],
+        database=st.secrets["DATABASE_NAME"]
     )
 
     return conn
